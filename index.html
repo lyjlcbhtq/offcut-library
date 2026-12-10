@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3e9">
+  <meta name="description" content="A paper cutting planner for student print studios. Fit print pieces to leftover sheets before opening a fresh one.">
+  <title>Offcut Library · The cutting table</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the planner</a>
+  <header class="masthead">
+    <div class="page-width masthead-inner">
+      <a class="brand" href="#main" aria-label="Offcut Library, top of planner"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Offcut Library</span></a>
+      <span class="studio-name">Student print studio</span>
+      <nav aria-label="Planner navigation">
+        <a class="nav-anchor" href="#inventory">Inventory</a>
+        <a class="nav-anchor" href="#layout">Cut layout</a>
+        <button type="button" id="start-tour" class="tour-launch">Guided example <span aria-hidden="true">↗</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-width">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">The cutting <em>table.</em></h1>
+        <p>Fit a print run onto leftover paper before opening a fresh sheet.</p>
+      </div>
+      <label class="select-wrap example-pick" for="preset"><span class="control-caption">Load an example job</span><span class="select-shell"><select id="preset"></select></span></label>
+    </section>
+
+    <section class="impact-strip" aria-label="Job overview" id="impact">
+      <div class="impact-tile primary-tile">
+        <div><h2>Fresh sheets saved</h2><div id="saved-count" class="metric-value">–</div><p id="saved-detail">Compared with fresh stock only</p></div>
+        <span class="print-stack" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+      <div class="impact-tile"><h2>Fresh paper avoided</h2><div class="metric-value" id="saved-area">–</div><p>Area of unopened fresh sheets</p></div>
+      <div class="impact-tile"><h2>Print pieces placed</h2><div class="metric-value" id="placed-count">–</div><p id="placed-detail">Using offcuts first</p></div>
+    </section>
+    <p id="status-message" class="screen-reader" role="status" aria-live="polite"></p>
+
+    <div class="workbench">
+      <section class="panel inventory-panel" id="inventory" aria-labelledby="inventory-title">
+        <div class="panel-heading"><h2 id="inventory-title">Stock &amp; job</h2><span class="unit-label">Millimetres</span></div>
+        <form id="job-form" novalidate autocomplete="off">
+          <fieldset class="editor-section" id="offcut-section">
+            <legend>Offcut shelf</legend>
+            <div id="offcut-rows"></div>
+            <button class="add-row" type="button" data-add="offcuts"><span aria-hidden="true">＋</span> Add an offcut</button>
+          </fieldset>
+          <fieldset class="editor-section" id="fresh-section">
+            <legend>Fresh stock</legend>
+            <div id="fresh-rows"></div>
+          </fieldset>
+          <fieldset class="editor-section" id="piece-section">
+            <legend>Pieces to print</legend>
+            <div id="piece-rows"></div>
+            <button class="add-row" type="button" data-add="pieces"><span aria-hidden="true">＋</span> Add a print piece</button>
+          </fieldset>
+          <div class="rotation-row"><label class="rotation-toggle"><input type="checkbox" id="allow-rotation"><span class="switch-track" aria-hidden="true"></span><span>Allow 90° rotation</span></label></div>
+        </form>
+        <div class="form-issues" id="validation" role="alert" hidden></div>
+      </section>
+
+      <div class="results-column">
+        <section class="panel layout-panel" id="layout" aria-labelledby="layout-title">
+          <div class="panel-heading layout-heading">
+            <h2 id="layout-title">Cut layout</h2>
+            <div class="mode-switch" role="group" aria-label="Layout strategy"><button type="button" id="mode-offcut" data-mode="offcutFirst" aria-pressed="true">Offcuts first</button><button type="button" id="mode-fresh" data-mode="freshOnly" aria-pressed="false">Fresh only</button></div>
+          </div>
+          <div id="unfilled" class="unfilled" role="status" hidden></div>
+          <div class="sheet-toolbar"><div class="sheet-picker"><span class="sheet-kind" id="sheet-kind">Offcut</span><span class="select-shell"><select id="sheet-select" aria-label="Sheet to preview"></select></span></div><div class="sheet-steppers"><button type="button" id="previous-sheet" aria-label="Previous sheet">←</button><button type="button" id="next-sheet" aria-label="Next sheet">→</button></div></div>
+          <figure class="drawing" aria-labelledby="layout-title" aria-describedby="sheet-description">
+            <div id="drawing-empty" class="drawing-empty" hidden></div>
+            <div class="drawing-area" id="drawing-area"><div class="sheet-frame" id="sheet-frame">
+              <span class="dimension dimension-x" aria-hidden="true"><b id="width-note"></b></span>
+              <span class="dimension dimension-y" aria-hidden="true"><b id="height-note"></b></span>
+              <div class="sheet-surface" id="sheet-board" aria-hidden="true"></div>
+            </div></div>
+            <figcaption class="screen-reader" id="sheet-description"></figcaption>
+          </figure>
+          <div class="layout-key" id="layout-key" aria-label="Layout legend"></div>
+          <div class="remnant-section"><div class="subheading"><h3>Reusable remnants</h3><span class="unit-label" id="remnant-total"></span></div><div class="remnant-list" id="remnant-list"></div></div>
+          <details class="coordinates" id="coordinates"><summary>Cut coordinates <span class="coordinate-unit">from top left, mm</span></summary><div class="coordinate-scroll"><table><thead><tr><th scope="col">Piece</th><th scope="col">Origin (x, y)</th><th scope="col">Size</th><th scope="col">Turn</th></tr></thead><tbody id="coordinate-rows"></tbody></table></div></details>
+        </section>
+
+        <section class="panel comparison-panel" id="comparison" aria-labelledby="comparison-title">
+          <div class="panel-heading"><h2 id="comparison-title">Fresh stock comparison</h2></div>
+          <div class="comparison-body"><div class="comparison-row"><div class="comparison-label"><span>Offcuts first</span><b id="compare-offcut">–</b></div><div class="bar-track"><span class="bar-fill offcut-bar" id="bar-offcut"></span></div></div>
+          <div class="comparison-row"><div class="comparison-label"><span>Fresh only</span><b id="compare-fresh">–</b></div><div class="bar-track"><span class="bar-fill fresh-bar" id="bar-fresh"></span></div></div><p class="comparison-note" id="comparison-note"></p></div>
+        </section>
+      </div>
+    </div>
+    <footer><span class="footer-name">Offcut Library</span><span>Rectangular cuts · Zero bleed and blade width</span></footer>
+  </main>
+
+  <aside id="tour-panel" class="tour-panel" aria-label="Guided example" hidden>
+    <div class="tour-top"><span class="tour-kicker" id="tour-step"></span><button id="tour-close" type="button" aria-label="Close guided example">×</button></div>
+    <h2 id="tour-title"></h2><p id="tour-text"></p>
+    <div class="tour-controls"><button id="tour-play" type="button">Pause</button><div><button id="tour-back" type="button">Back</button><button id="tour-next" type="button">Next →</button></div></div>
+  </aside>
+  <noscript><p class="noscript">Enable JavaScript to calculate layouts in this planner.</p></noscript>
+</body>
+</html>
