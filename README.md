@@ -4,6 +4,10 @@ A student print studio needs six pieces for a gallery opening. Can it keep a fre
 
 [Open the cutting table](https://lyjlcbhtq.github.io/offcut-library/) · [Play the guided example](https://lyjlcbhtq.github.io/offcut-library/?walkthrough=1)
 
+[Watch the 2-minute narrated demonstration](https://youtu.be/w85_EpDnyXg)
+
+![Offcut Library shows a six-piece gallery order and the three saved trims that can fill it.](media/offcut-library-cover.png)
+
 ## At the cutting table
 
 1. Measure the usable rectangle on each trim in millimetres. Enter the width, height and number of copies. Enter how many fresh sheets are available.
