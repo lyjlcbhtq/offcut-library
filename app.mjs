@@ -132,7 +132,7 @@ function drawComparison() {
     const amount = format(Math.abs(result.savedFreshArea));
     const difference = result.savedFreshArea < 0 ? `${amount} mm² more fresh paper` : `${amount} mm² less fresh paper`;
     const outcome = result.savedFreshArea ? `Offcuts first uses ${difference}.` : 'Both plans open the same amount of fresh stock.';
-    note = `${outcome} Both place ${counted(preferred.filledPieces, 'print piece')} (${format(preferred.placedArea)} mm²).`;
+    note = `${outcome} Both place ${counted(preferred.filledPieces, 'print piece')} (${format(preferred.placedArea)} mm²). The offcuts-first layout leaves ${format(preferred.remnantArea)} mm² on its opened sheets.`;
   }
   get('comparison-note').textContent = note;
 }
@@ -242,7 +242,9 @@ function drawSheet(sheet) {
   sheet.remnants.forEach((rect, index) => {
     const code = `r.${index + 1}`;
     board.append(makeBox(rect, sheet, code, 'Remnant', 'remnant-pattern', true));
-    remnants.append(element('span', 'remnant-chip', `${code} · ${size(rect)} mm`));
+    const chip = element('span', 'remnant-chip', `${code} · ${size(rect)} mm`);
+    chip.title = `Origin (${format(rect.x)}, ${format(rect.y)}) mm from top left`;
+    remnants.append(chip);
   });
   if (sheet.remnants.length) key.append(legendEntry('remnant-pattern', 'r.', 'Remnant'));
   else remnants.append(element('span', 'empty-copy', 'This sheet is fully used.'));
@@ -436,6 +438,7 @@ function finishTour() {
   get('job-form').inert = false;
   get('preset').disabled = false;
   get('tour-panel').hidden = true;
+  if (location.hash === '#walkthrough') history.replaceState(history.state, '', `${location.pathname}${location.search}`);
   ({ job, presetId, mode, sheetIndex } = saved);
   renderEditors();
   recompute();
@@ -443,7 +446,10 @@ function finishTour() {
   window.scrollTo({ top: saved.scrollY, behavior: 'instant' });
 }
 
-get('start-tour').addEventListener('click', startTour);
+get('start-tour').addEventListener('click', () => {
+  startTour();
+  get('tour-next').focus({ preventScroll: true });
+});
 get('tour-close').addEventListener('click', finishTour);
 get('tour-back').addEventListener('click', () => showStep(tour.step - 1));
 get('tour-next').addEventListener('click', () => tour.step === 2 ? finishTour() : showStep(tour.step + 1));
@@ -453,6 +459,7 @@ get('tour-play').addEventListener('click', () => {
   showStep(tour.step);
 });
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && tour) finishTour(); });
+window.addEventListener('hashchange', () => { if (location.hash === '#walkthrough' && !tour) startTour(); });
 
 renderEditors();
 recompute();

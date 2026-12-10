@@ -42,7 +42,7 @@ a { color: inherit; }
 .masthead nav { margin-left: auto; display: flex; gap: clamp(16px, 2.5vw, 32px); align-items: center; }
 .nav-anchor { text-decoration: none; font-size: 13px; font-weight: 600; }
 .nav-anchor:hover { text-decoration: underline; text-underline-offset: 4px; }
-.tour-launch { display: inline-flex; gap: 15px; align-items: center; border: 1px solid var(--ink); border-radius: 4px; color: var(--paper); background: var(--ink); padding: 9px 13px; font-size: 13px; font-weight: 650; }
+.tour-launch { display: inline-flex; gap: 15px; align-items: center; border: 1px solid var(--ink); border-radius: 4px; color: var(--paper); background: var(--ink); padding: 9px 13px; font-size: 13px; font-weight: 650; white-space: nowrap; }
 .tour-launch:hover { background: #39503f; }
 .tour-launch span { font-size: 17px; line-height: 1; }
 .intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin: clamp(30px, 3.4vw, 50px) 0 26px; }
@@ -147,7 +147,7 @@ h1, h2, h3, p { margin: 0; }
 .board-box.show-name .box-name { display: block; font: 650 13px/1.1 var(--sans); letter-spacing: -.025em; }
 .board-box.show-dim .box-dim { display: block; font: 10px/1.1 var(--mono); }
 .board-box.remnant { border-style: dashed; border-color: #657461; }
-.board-box.remnant.show-code .box-code { color: #465641; border: 0; font-weight: 500; background: #f7f4e5aa; }
+.board-box.remnant.show-code .box-code { color: #465641; border: 0; padding: 1px; font-weight: 500; background: #f7f4e5aa; }
 .swatch-0 { background-color: #e99e77; background-image: repeating-linear-gradient(135deg, transparent 0 7px, #a84e3421 7px 8px); }
 .swatch-1 { background-color: #edcf82; background-image: radial-gradient(#8e752b5c .7px, transparent 1px); background-size: 5px 5px; }
 .swatch-2 { background-color: #b8b8d0; background-image: repeating-linear-gradient(0deg, transparent 0 6px, #73789345 6px 7px); }
@@ -164,6 +164,7 @@ h1, h2, h3, p { margin: 0; }
 .subheading h3 { font-size: 13px; font-weight: 650; }
 .remnant-list { display: flex; margin-top: 7px; flex-wrap: wrap; align-items: center; gap: 5px; }
 .remnant-chip { color: #435742; font: 11px/1.4 var(--mono); border: 1px solid #cad1ba; border-radius: 3px; padding: 2px 6px; background: #f2f3e5; }
+#remnant-total { text-transform: none; }
 .coordinates { border-top: 1px solid var(--soft-rule); }
 .coordinates summary { cursor: pointer; padding: 9px clamp(12px, 1.65vw, 24px); font-weight: 600; font-size: 12px; }
 .coordinate-unit { margin-left: 4px; color: var(--muted); font-weight: 400; }
@@ -181,6 +182,7 @@ h1, h2, h3, p { margin: 0; }
 .offcut-bar { background: var(--ink); }
 .fresh-bar { background: repeating-linear-gradient(135deg, #cb885e 0 4px, #ac613d 4px 5px); }
 .comparison-note { margin-top: 12px; color: var(--muted); font: 12px/1.45 var(--sans); }
+.method-note { margin-top: 9px; border-top: 1px solid var(--soft-rule); padding-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.45; }
 footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; border-top: 1px solid var(--rule); padding: 17px 0 26px; margin-top: 30px; color: var(--muted); font-size: 11px; }
 .footer-name { font: 500 17px/1.2 var(--serif); letter-spacing: -.045em; }
 .tour-panel { position: fixed; bottom: 18px; right: max(16px, calc((100vw - 1295px)/2)); z-index: 5; width: min(350px, calc(100% - 28px)); background: #fff3cf; border: 1.5px solid var(--ink); border-left: 5px solid var(--accent); box-shadow: 3px 4px 0 #34433536; border-radius: 4px; padding: 12px 16px; }
@@ -226,6 +228,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 @media (max-width: 550px) {
   .page-width { width: calc(100% - 26px); }
   .masthead-inner { gap: 6px; }
+  .brand { font-size: clamp(19px, 5.4vw, 24px); gap: 6px; }
   .masthead nav { gap: 9px; }
   .nav-anchor { font-size: 12px; }
   .nav-anchor[href='#layout'] { display: none; }
@@ -252,6 +255,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
   .workbench { margin-top: 15px; }
   .panel-heading { min-height: 55px; }
   .mode-switch button { padding: 7px 8px; font-size: 11px; }
+  .item-row input { font-size: 16px; }
   .results-column { gap: 13px; }
   .drawing-area { inset: 30px 16px 18px 40px; }
   .drawing { min-height: 218px; height: 58vw; }
