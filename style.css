@@ -228,9 +228,10 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 @media (max-width: 550px) {
   .page-width { width: calc(100% - 26px); }
   .masthead-inner { gap: 6px; }
-  .brand { font-size: clamp(19px, 5.4vw, 24px); gap: 6px; }
+  .brand { min-width: 0; white-space: normal; font-size: clamp(19px, 5.4vw, 24px); gap: 6px; }
+  .brand, .nav-anchor, .tour-launch { min-height: 44px; }
   .masthead nav { gap: 9px; }
-  .nav-anchor { font-size: 12px; }
+  .nav-anchor { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; font-size: 12px; }
   .nav-anchor[href='#layout'] { display: none; }
   .tour-launch { gap: 5px; font-size: 11.5px; padding: 8px; }
   .tour-launch span { font-size: 14px; }
@@ -264,7 +265,6 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 }
 @media (max-width: 355px) {
   .nav-anchor { display: none; }
-  .brand { font-size: 23px; }
   .sheet-picker { gap: 4px; }
   .sheet-kind { font-size: 8px; }
   .sheet-steppers button { width: 25px; }
