@@ -47,4 +47,6 @@ The page has no runtime dependencies or remote API calls. Its calculation lives 
 node --test planner.test.mjs
 ```
 
-The tests cover area conservation, independent recursive checks of straight-cut feasibility, limited stock, rotation and incomplete comparisons. The example jobs are authored fixtures. OpenAI Codex assisted with implementation, writing and testing during Green Shift Hacks.
+The tests cover area conservation, independent recursive checks of straight-cut feasibility, limited stock, rotation and incomplete comparisons.
+
+The entrant set the requirements for this Green Shift Hacks submission. OpenAI Codex agents designed and implemented the planner and browser interface, created the example jobs, and wrote and ran the tests. The agents also wrote the documentation and recorded the narrated demo.
